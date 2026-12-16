@@ -33,8 +33,7 @@ const links = [
 function Logo() {
   return (
     <a className="logo" href="/">
-      <img src="/sun.svg" alt="" />
-      Radiant 34
+      <img src="https://raw.githubusercontent.com/dakande85-bit/radiant-34-brand/backup/original-clothing-20261209/public/images/radiant-logo-transparent.png" alt="Radiant 34" style={{width: 150, maxWidth: "100%", height: 48, objectFit: "contain"}} />
     </a>
   );
 }

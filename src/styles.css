@@ -572,3 +572,91 @@ h3,
     font-size: clamp(35px, 10.2vw, 68px);
   }
 }
+
+.art {
+  aspect-ratio: 3/4;
+}
+.split .art {
+  max-height: 68vh;
+  width: 100%;
+  height: min(68vh, 58vw);
+}
+@media (max-width: 800px) {
+  .split .art {
+    height: min(68vh, 120vw);
+  }
+}
+.art:has(img) {
+  background: #efe8dc;
+}
+.art .reference {
+  background: #fffaf0;
+  color: #183e33;
+  padding: 6px 9px;
+  border-radius: 4px;
+  bottom: 8px;
+}
+article:has(.art img) > button {
+  background: #fffcf3ef;
+  color: #183e33;
+  top: 7px;
+  right: 7px;
+}
+.gallery {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.gallery button {
+  border: 2px solid transparent;
+  padding: 2px;
+}
+.gallery button[aria-pressed="true"] {
+  border-color: #a34327;
+}
+.still:has(img) {
+  padding: 6% 0 2%;
+}
+.still img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+figure:has(.still img) :is(.shade, .disc) {
+  display: none;
+}
+.sample:has(img) {
+  aspect-ratio: 1.15;
+}
+.sample img {
+  width: 90%;
+  height: 72%;
+  top: 3%;
+}
+
+/* Photo 5 is a phone screenshot. Keep the complete photo within the viewer. */
+.art:has(.tray-frame),
+.sample:has(.tray-frame) {
+  container-type: size;
+  width: 100%;
+}
+.tray-frame {
+  position: relative;
+  overflow: hidden;
+  width: min(100cqw, 74.9cqh);
+  aspect-ratio: 589/786;
+}
+.sample .tray-frame {
+  width: min(90cqw, 52cqh);
+  align-self: start;
+  margin-top: 3%;
+}
+.tray-frame img,
+.sample .tray-frame img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  top: -31.43%;
+  left: 0;
+  object-fit: contain;
+}

@@ -79,9 +79,36 @@ for (const mode of process.argv.slice(2)) {
     await page.locator('nav a[href="/shop"]').click();
     await page.locator("article").first().waitFor();
     await fit();
+    const covers = page.locator("article .art img");
+    assert.equal(await covers.count(), 7);
+    for (const img of await covers.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate((el) => el.decode());
+      assert.equal(
+        await img.evaluate((el) => getComputedStyle(el).objectFit),
+        "contain",
+      );
+    }
+    await page.screenshot({
+      path: "proof/shop-" + mode + ".png",
+      fullPage: true,
+    });
+    await page.locator('a[href="/piece/cat"]').click();
+    const thumbs = page.locator(".gallery button");
+    assert.equal(await thumbs.count(), 4);
+    for (let i = 0; i < 4; i++) {
+      await thumbs.nth(i).click();
+      const photo = page.locator(".art img");
+      await photo.evaluate((el) => el.decode());
+      assert.equal(
+        await photo.getAttribute("src"),
+        "/products/cat-0" + (i + 1) + ".jpg",
+      );
+    }
+    await fit();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.locator("header .logo").click();
-    await page.locator(".still").waitFor();
+    await page.locator(".still img").evaluate((el) => el.decode());
     assert.equal(await page.locator("canvas").count(), 0);
     assert.deepEqual(errors, []);
     console.log(mode, "passed");

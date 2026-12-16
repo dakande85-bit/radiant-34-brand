@@ -12,7 +12,7 @@ export const pieces = [
     "tea-house",
     "Tea House",
     home,
-    "A little pavilion for the tea counter. Lift the roof to fill it, then draw a sachet from the opening below.",
+    "A red, ridged roof shelters stacks of tea sachets. Slip a packet into each front pocket to show which blend is inside.",
   ],
   [
     "clock",
@@ -24,13 +24,13 @@ export const pieces = [
     "diffuser",
     "Family House",
     home,
-    "A house-shaped reed diffuser with room for a family name.",
+    "A house-shaped reed diffuser with heart details and an Italian message celebrating family.",
   ],
   [
     "psalm",
     "Lamp to My Feet",
     faith,
-    "A round plaque inspired by Psalm 119:105, for a reading corner or bedside table.",
+    "A round plaque pairing an illustration of a lantern with Psalm 119:105 in Italian.",
   ],
   [
     "controller",
@@ -60,7 +60,7 @@ export const pieces = [
     "cat",
     "Cat & Reeds",
     home,
-    "A small cat sits beside a reed diffuser, designed as a pair for a shelf or windowsill.",
+    "A round diffuser with an Italian inscription sits on a marbled tray. Explore two designs, a single pearly cat or two kittens holding a heart.",
   ],
   [
     "santa",
@@ -80,19 +80,22 @@ export const pieces = [
     faith,
     "A figure of Jesus holding a tray for keepsakes.",
   ],
-].map(([id, name, category, description]) => ({
-  id,
-  name,
-  category,
-  description,
-  images: (photos as string[])
-    .filter((path) =>
-      path
-        .split("/")
-        .pop()
-        ?.startsWith(id + "-"),
-    )
-    .sort()
-    .map((path) => "/products/" + path),
-}));
+]
+  .map(([id, name, category, description]) => ({
+    id,
+    name,
+    category,
+    description,
+    reference: ["clock", "controller", "tray"].includes(id),
+    images: (photos as string[])
+      .filter((path) =>
+        path
+          .split("/")
+          .pop()
+          ?.startsWith(id + "-"),
+      )
+      .sort()
+      .map((path) => "/products/" + path),
+  }))
+  .sort((a, b) => Number(!!b.images.length) - Number(!!a.images.length));
 export type Piece = (typeof pieces)[number];

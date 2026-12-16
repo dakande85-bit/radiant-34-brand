@@ -15,7 +15,7 @@ import {
 import { motion, useReducedMotion, MotionConfig } from "motion/react";
 import { pieces, collections, type Piece } from "./catalog";
 import { Button } from "./button";
-import Study from "./Study";
+import Study, { photoLabel } from "./Study";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/fraunces";
 import "./styles.css";
@@ -139,7 +139,7 @@ function Hero() {
               <div
                 className="scene"
                 role="img"
-                aria-label="Red and ivory Tea House pavilion concept"
+                aria-label="Tea House dispenser with a ridged red roof and white sachet compartments"
               >
                 <Suspense fallback={still}>
                   <Pavilion
@@ -421,7 +421,10 @@ function App() {
               <Study piece={piece} index={angle} />
             </div>
             {piece.images.length > 1 && (
-              <div className="flex gap-2 flex-wrap">
+              <div className="gallery flex gap-2 flex-wrap">
+                <div className="w-full" aria-live="polite">
+                  {photoLabel(piece, angle)}
+                </div>
                 {piece.images.map((image, i) => (
                   <button
                     key={image}
@@ -431,7 +434,7 @@ function App() {
                     <img
                       className="size-20 object-contain"
                       src={image}
-                      alt={"View " + (i + 1)}
+                      alt={photoLabel(piece, i)}
                     />
                   </button>
                 ))}
@@ -446,6 +449,12 @@ function App() {
             </small>
             <h1>{piece.name}</h1>
             <p>{piece.description}</p>
+            {piece.reference && (
+              <p>
+                Reference only. This example is not for sale. Use your own
+                artwork for a personal design.
+              </p>
+            )}
             <div className="actions">
               <Button asChild>
                 <a href={"/create?piece=" + piece.id}>
@@ -520,6 +529,9 @@ function App() {
                   <div className="art">
                     <Study piece={p} />
                     {!p.images.length && <span>Design study</span>}
+                    {p.reference && (
+                      <span className="reference">Reference only</span>
+                    )}
                   </div>
                   <h3>
                     {p.name}
@@ -553,4 +565,3 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
-

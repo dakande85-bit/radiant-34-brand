@@ -141,17 +141,17 @@ type Controls = {
   update: (value: number) => void;
 };
 function Print({ progress, playing, update }: Controls) {
-  const geometry = useMemo(model, []);
+  const geometry = useMemo(() => model(), []);
   const group = useRef<T.Group>(null);
+  const height = useRef({ value: 3 });
   const material = useMemo(() => {
-    const line = { value: 3 };
     const mat = new T.MeshStandardMaterial({
       vertexColors: true,
       side: T.DoubleSide,
       roughness: 0.52,
     });
     mat.onBeforeCompile = (shader) => {
-      shader.uniforms.heightLimit = line;
+      shader.uniforms.heightLimit = height.current;
       shader.vertexShader =
         "varying float layer;\n" +
         shader.vertexShader.replace(
@@ -168,16 +168,16 @@ function Print({ progress, playing, update }: Controls) {
  if(heightLimit-layer<.021)diffuseColor.rgb+=vec3(.35,.15,.035);`,
         );
     };
-    return { mat, line };
+    return mat;
   }, []);
   useFrame((_, dt) => {
     if (playing) update(Math.min(1, progress + Math.min(dt, 0.1) / 12));
-    material.line.value = -2.16 + Math.floor(progress * 220) * 0.02;
+    height.current.value = -2.16 + Math.floor(progress * 220) * 0.02;
     group.current!.rotation.y = -0.51 + 0.32 * Math.sin(progress * Math.PI);
   });
   return (
     <group ref={group}>
-      <mesh geometry={geometry} material={material.mat} />
+      <mesh geometry={geometry} material={material} />
     </group>
   );
 }
@@ -186,7 +186,7 @@ export default function Pavilion(props: Controls & { failed: () => void }) {
     <Canvas
       dpr={[1, 1.6]}
       frameloop={props.playing ? "always" : "demand"}
-      camera={{ position: [0, 2.95, 9.5], fov: 33 }}
+      camera={{ position: [0, 2.95, 9.5], fov: 36 }}
       onCreated={({ gl }) =>
         gl.domElement.addEventListener("webglcontextlost", props.failed, {
           once: true,

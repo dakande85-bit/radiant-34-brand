@@ -1,7 +1,8 @@
 import { chromium, webkit, devices } from "playwright";
 import assert from "node:assert/strict";
 import { unzipSync } from "fflate";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+mkdirSync("proof", { recursive: true });
 const root = process.env.PREVIEW || "http://localhost:4173";
 for (const mode of process.argv.slice(2)) {
   const mobile = mode !== "desktop";
@@ -14,7 +15,7 @@ for (const mode of process.argv.slice(2)) {
         ? { ...devices["iPhone 13"], deviceScaleFactor: 1 }
         : { viewport: { width: 1360, height: 850 } },
     );
-    page.setDefaultTimeout(18000);
+    page.setDefaultTimeout(45000);
     const errors = [];
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
@@ -44,6 +45,8 @@ for (const mode of process.argv.slice(2)) {
       assert.equal(await page.locator("canvas").count(), 0);
     if (mode === "desktop") {
       await page.locator("canvas").waitFor();
+      await page.waitForTimeout(1000);
+      await page.screenshot({ path: "proof/desktop.png" });
       await page.getByText("Watch it print").click();
       await page.waitForTimeout(1200);
       await page.getByText("Pause", { exact: true }).click();

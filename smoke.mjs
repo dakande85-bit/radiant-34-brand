@@ -31,7 +31,8 @@ for (const mode of process.argv.slice(2)) {
     await page.goto(root);
     await page.locator("h1").waitFor();
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(1700);
+    await page.locator("canvas, .still img").first().waitFor();
+    await page.waitForTimeout(3000);
     const fit = async () =>
       assert(
         await page.evaluate(

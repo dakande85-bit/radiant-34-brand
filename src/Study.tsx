@@ -1,23 +1,5 @@
 import type { Piece } from "./catalog";
-const views: Record<string, string[]> = {
-  "tea-house": ["Red ribbed roof, white tea compartments and sachet pockets"],
-  diffuser: ["House-shaped diffuser with wooden reeds and Italian lettering"],
-  psalm: ["Round plaque with a lantern and Psalm 119:105 in Italian"],
-  clock: ["Square white clock with a red border and a musician motif"],
-  controller: ["Gaming controller resting on a Grand Theft Auto VI stand"],
-  tray: [
-    "Reference screenshot of a seated Jesus figure holding a tray overhead",
-  ],
-  cat: [
-    "Single pearly cat beside the round diffuser",
-    "Two kittens with a heart, side view",
-    "Two kittens with a heart, angled view",
-    "Two kittens with a heart, front view",
-  ],
-};
-export function photoLabel(piece: Piece, index: number) {
-  return views[piece.id]?.[index] ?? piece.name + " • view " + (index + 1);
-}
+import { photoLabel } from "./catalog";
 function Pavilion() {
   return (
     <g>

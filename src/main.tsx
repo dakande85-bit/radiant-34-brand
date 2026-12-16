@@ -15,7 +15,8 @@ import {
 import { motion, useReducedMotion, MotionConfig } from "motion/react";
 import { pieces, collections, type Piece } from "./catalog";
 import { Button } from "./button";
-import Study, { photoLabel } from "./Study";
+import Study from "./Study";
+import { photoLabel } from "./catalog";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/fraunces";
 import "./styles.css";

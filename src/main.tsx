@@ -395,23 +395,12 @@ function App() {
     if (path === "/about")
       return (
         <section className="story">
-          <small>Our Story · Psalm 34:5</small>
-          <h1>
-            Where the light <em>began.</em>
-          </h1>
-          <p>
-            Radiant 34 takes its name from Psalm 34:5. The psalm describes the
-            radiance of those who look to God. That image shaped our first
-            clothing collection and still guides what we make.
-          </p>
-          <p>
-            We began with a simple mission to wear the Word, share the Gospel
-            and strengthen the Church. Today we bring that same faith into the
-            home, from a verse beside the bed to a gift bearing a family name.
-          </p>
-          <a className="textlink" href="/faith">
-            Explore Faith <ArrowRight />
-          </a>
+          <small>Our Story · Radiant 34 Studio</small>
+          <h1>Ideas made <em>real.</em></h1>
+          <p>Radiant 34 is a creative design studio exploring what is possible with 3D printing. We bring imagination into everyday life through distinctive homeware, playful accessories and personalised gifts.</p>
+          <p>From a small detail that makes a room feel more like home to a gift designed around someone special, our focus is on objects with character, purpose and a personal touch.</p>
+          <p>Our collections celebrate different interests and styles, including faith-inspired designs that reflect our original heritage. With Create Your Own, you can explore an idea that is uniquely yours.</p>
+          <a className="textlink" href="/shop">Explore our collections <ArrowRight /></a>
         </section>
       );
     if (piece)
@@ -559,7 +548,7 @@ function App() {
       <main>{page()}</main>
       <footer>
         <Logo />
-        <a href="/about">Our Story · Psalm 34:5</a>
+        <a href="/about">Our Story</a>
         <span>Studio preview · Orders closed</span>
       </footer>
     </MotionConfig>

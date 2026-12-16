@@ -1,0 +1,88 @@
+import { chromium, webkit, devices } from "playwright";
+import assert from "node:assert/strict";
+import { unzipSync } from "fflate";
+import { readFileSync } from "node:fs";
+const root = process.env.PREVIEW || "http://localhost:4173";
+for (const mode of process.argv.slice(2)) {
+  const mobile = mode !== "desktop";
+  const browser = await (mode === "webkit" ? webkit : chromium).launch(
+    mode === "webkit" ? {} : { args: ["--enable-unsafe-swiftshader"] },
+  );
+  try {
+    const page = await browser.newPage(
+      mobile
+        ? { ...devices["iPhone 13"], deviceScaleFactor: 1 }
+        : { viewport: { width: 1360, height: 850 } },
+    );
+    page.setDefaultTimeout(18000);
+    const errors = [];
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("request", (r) => {
+      if (/shopify|gelato|paypal/i.test(r.url())) errors.push(r.url());
+    });
+    if (mode === "fallback")
+      await page.addInitScript(() => {
+        HTMLCanvasElement.prototype.getContext = () => null;
+      });
+    await page.goto(root);
+    await page.locator("h1").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1700);
+    const fit = async () =>
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        "overflow " + page.url(),
+      );
+    await fit();
+    await page.screenshot({ path: "proof/" + mode + ".png" });
+    if (mode === "fallback")
+      assert.equal(await page.locator("canvas").count(), 0);
+    if (mode === "desktop") {
+      await page.locator("canvas").waitFor();
+      await page.getByText("Watch it print").click();
+      await page.waitForTimeout(1200);
+      await page.getByText("Pause", { exact: true }).click();
+      assert((await page.locator("[type=range]").inputValue()) > 0);
+      await page.locator("[type=range]").fill("130");
+      await page.screenshot({ path: "proof/layers.png" });
+    }
+    assert.equal(await page.locator("article").count(), 12);
+    await page.locator(".filters").getByText("Faith").click();
+    assert.equal(await page.locator("article").count(), 2);
+    await page.locator("article button").first().click();
+    await page.locator(".saved").click();
+    await page.locator("article a").first().click();
+    await page.getByText("Personalise this piece").click();
+    assert.equal(await page.locator("select").inputValue(), "psalm");
+    await page.locator("input").first().fill("Ivory");
+    await page.locator("input").nth(1).fill("Test name");
+    await page.locator("[type=file]").setInputFiles("proof/" + mode + ".png");
+    await fit();
+    const [d] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByText("Download brief").click(),
+    ]);
+    const files = unzipSync(readFileSync(await d.path()));
+    assert(
+      files["reference.png"] &&
+        new TextDecoder().decode(files["brief.txt"]).includes("Test name"),
+    );
+    if (mobile) await page.locator(".mobile").click();
+    await page.locator('nav a[href="/shop"]').click();
+    await page.locator("article").first().waitFor();
+    await fit();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.locator("header .logo").click();
+    await page.locator(".still").waitFor();
+    assert.equal(await page.locator("canvas").count(), 0);
+    assert.deepEqual(errors, []);
+    console.log(mode, "passed");
+  } finally {
+    await browser.close();
+  }
+}

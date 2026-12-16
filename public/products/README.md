@@ -1,0 +1,1 @@
+Store original images here as <id>-01.jpg, <id>-02.webp etc. IDs in src/catalog.ts. The first angle is the cover and Tea House fallback. Never put unlicensed branded examples here. Run npm run build to regenerate the manifest.

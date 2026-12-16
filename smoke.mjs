@@ -60,7 +60,9 @@ for (const mode of process.argv.slice(2)) {
     assert.equal(await page.locator("article").count(), 2);
     await page.locator("article button").first().click();
     await page.locator(".saved").click();
+    await page.waitForURL("**/saved", { waitUntil: "networkidle" });
     await page.locator("article a").first().click();
+    await page.waitForURL("**/piece/psalm", { waitUntil: "networkidle" });
     await page.getByText("Personalise this piece").click();
     assert.equal(await page.locator("select").inputValue(), "psalm");
     await page.locator("input").first().fill("Ivory");
@@ -96,6 +98,7 @@ for (const mode of process.argv.slice(2)) {
     });
     await page.locator('a[href="/piece/cat"]').click();
     const thumbs = page.locator(".gallery button");
+    await thumbs.first().waitFor();
     assert.equal(await thumbs.count(), 4);
     for (let i = 0; i < 4; i++) {
       await thumbs.nth(i).click();
@@ -117,3 +120,5 @@ for (const mode of process.argv.slice(2)) {
     await browser.close();
   }
 }
+
+

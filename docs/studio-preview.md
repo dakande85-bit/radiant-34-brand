@@ -8,7 +8,7 @@ Use Node 24, npm ci, npx playwright install chromium webkit, npm run lint and np
 
 ## Before launch
 
-- Ten supplied originals cover seven pieces. Still missing are the hoodie can holder, tree napkin holder, coffee station, Santa treat holder and gift sack. Inspect usage rights, especially branded controller and hoodie examples and the figurine screenshot. Use public/products/README.md to name approved angles. The build hashes identical files and picks the first instance. Verify the gallery order, alt text and full product visibility for each item.
+- Thirteen supplied originals cover ten pieces. The hoodie can holder and Santa treat holder still need photographs. Inspect usage rights, especially branded controller and hoodie examples and the figurine screenshot. Use public/products/README.md to name approved angles. The build hashes identical files and picks the first instance. Verify the gallery order, alt text and full product visibility for each item.
 - The model follows photo 8. Verify dimensions and hidden sides before approving. The model and remaining line studies are illustrative. Sachets appear once printing is complete. The animation displays 220 height steps and does not generate printer instructions.
 - Approve prices, availability, shipping, terms and the process for manually handling designs. Briefs currently download locally. There is no remote collection of customer data.
 - Before enabling payments, implement and validate PayPal sandbox order creation, server-side amounts, capture verification and manual fulfilment. No payment credentials or live orders are needed for this preview.

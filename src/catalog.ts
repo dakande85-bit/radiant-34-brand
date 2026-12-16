@@ -48,13 +48,13 @@ export const pieces = [
     "tree",
     "Evergreen",
     seasonal,
-    "A Christmas tree silhouette that holds folded napkins upright at the table.",
+    "Three fluted tiers form a green Christmas tree, with a slot down the centre to hold napkins upright.",
   ],
   [
     "coffee",
     "Coffee Station",
     home,
-    "A black organiser to bring the little essentials of your morning coffee together.",
+    "Keep cups, wooden stirrers and sugar sachets within reach in a black organiser with a tall compartment for coffee packets.",
   ],
   [
     "cat",
@@ -72,7 +72,7 @@ export const pieces = [
     "sack",
     "Gift Sack",
     seasonal,
-    "A miniature Santa sack for a small surprise on Christmas morning.",
+    "A bright red sack with a sculpted rope tie and a rippled rim, ready for tiny gifts or wrapped sweets.",
   ],
   [
     "tray",
@@ -102,6 +102,11 @@ export type Piece = (typeof pieces)[number];
 
 const views: Record<string, string[]> = {
   "tea-house": ["Red ribbed roof, white tea compartments and sachet pockets"],
+  coffee: [
+    "Black coffee station with stacked cups, wooden stirrers and sachets",
+  ],
+  tree: ["Green tiered Christmas tree holding white napkins at a dining table"],
+  sack: ["Red gift sack with a rope bow, miniature bears and candy canes"],
   diffuser: ["House-shaped diffuser with wooden reeds and Italian lettering"],
   psalm: ["Round plaque with a lantern and Psalm 119:105 in Italian"],
   clock: ["Square white clock with a red border and a musician motif"],

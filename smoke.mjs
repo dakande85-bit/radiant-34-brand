@@ -83,7 +83,14 @@ for (const mode of process.argv.slice(2)) {
     await page.locator("article").first().waitFor();
     await fit();
     const covers = page.locator("article .art img");
-    assert.equal(await covers.count(), 7);
+    assert.equal(await covers.count(), 10);
+    for (const id of ["coffee", "tree", "sack"]) {
+      const cover = page.locator('article a[href="/piece/' + id + '"] img');
+      assert.equal(
+        await cover.getAttribute("src"),
+        "/products/" + id + "-01.jpg",
+      );
+    }
     for (const img of await covers.all()) {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate((el) => el.decode());
@@ -120,5 +127,3 @@ for (const mode of process.argv.slice(2)) {
     await browser.close();
   }
 }
-
-
